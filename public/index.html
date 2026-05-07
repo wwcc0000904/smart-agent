@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agent - 智能助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🤖 Smart Agent</h2>
+                <p class="status" id="apiStatus">检查中...</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>AI 提供商</h3>
+                <div class="provider-selector">
+                    <label>
+                        <input type="radio" name="provider" value="auto" checked>
+                        <span>自动选择</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="provider" value="claude">
+                        <span>Claude</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="provider" value="openai">
+                        <span>OpenAI</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="provider" value="deepseek">
+                        <span>DeepSeek</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="provider" value="local">
+                        <span>本地模式</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>文件操作</h3>
+                <div class="tools-grid">
+                    <button class="tool-card" onclick="useTool('fileSearch')">
+                        <span class="tool-icon">📁</span>
+                        <span class="tool-name">文件搜索</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('listDir')">
+                        <span class="tool-icon">📂</span>
+                        <span class="tool-name">浏览目录</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('fileRead')">
+                        <span class="tool-icon">📄</span>
+                        <span class="tool-name">读取文件</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('fileWrite')">
+                        <span class="tool-icon">✏️</span>
+                        <span class="tool-name">写入文件</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>开发工具</h3>
+                <div class="tools-grid">
+                    <button class="tool-card" onclick="useTool('git')">
+                        <span class="tool-icon">📦</span>
+                        <span class="tool-name">Git</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('httpRequest')">
+                        <span class="tool-icon">🌐</span>
+                        <span class="tool-name">HTTP</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('json')">
+                        <span class="tool-icon">📋</span>
+                        <span class="tool-name">JSON</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('command')">
+                        <span class="tool-icon">⌨️</span>
+                        <span class="tool-name">命令</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('systemInfo')">
+                        <span class="tool-icon">💻</span>
+                        <span class="tool-name">系统</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('analyze')">
+                        <span class="tool-icon">📊</span>
+                        <span class="tool-name">分析</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>常用工具</h3>
+                <div class="tools-grid">
+                    <button class="tool-card" onclick="useTool('calculator')">
+                        <span class="tool-icon">🧮</span>
+                        <span class="tool-name">计算器</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('weather')">
+                        <span class="tool-icon">🌤</span>
+                        <span class="tool-name">天气</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('datetime')">
+                        <span class="tool-icon">🕐</span>
+                        <span class="tool-name">时间</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('todo')">
+                        <span class="tool-icon">📋</span>
+                        <span class="tool-name">待办</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('memory')">
+                        <span class="tool-icon">🧠</span>
+                        <span class="tool-name">记忆</span>
+                    </button>
+                    <button class="tool-card" onclick="useTool('processInfo')">
+                        <span class="tool-icon">⚙️</span>
+                        <span class="tool-name">进程</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>快捷指令</h3>
+                <div class="quick-actions">
+                    <button onclick="quickSend('搜索所有 JS 文件')">📁 搜索 JS 文件</button>
+                    <button onclick="quickSend('列出当前目录')">📂 浏览目录</button>
+                    <button onclick="quickSend('Git 状态')">📦 Git 状态</button>
+                    <button onclick="quickSend('系统信息')">💻 系统信息</button>
+                    <button onclick="quickSend('帮我计算 123 * 456')">🧮 计算</button>
+                    <button onclick="quickSend('北京今天天气怎么样')">🌤 查天气</button>
+                    <button onclick="quickSend('添加待办: 完成项目报告')">📝 添加待办</button>
+                    <button onclick="quickSend('记住我的名字是张三')">👤 记住名字</button>
+                    <button onclick="quickSend('查看我的待办')">📋 查看待办</button>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-secondary" onclick="clearHistory()">🗑 清空对话</button>
+                <button class="btn-secondary" onclick="toggleSidebar()">← 收起</button>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="main-content">
+            <header class="chat-header">
+                <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1>Smart Agent</h1>
+                <div class="header-actions">
+                    <button onclick="exportHistory()" title="导出对话">📥</button>
+                    <button onclick="showSettings()" title="设置">⚙️</button>
+                </div>
+            </header>
+
+            <div class="chat-container">
+                <div class="messages" id="messages">
+                    <!-- 欢迎消息 -->
+                    <div class="message system">
+                        <div class="message-content">
+                            <h3>👋 欢迎使用 Smart Agent！</h3>
+                            <p>我可以帮你：</p>
+                            <ul>
+                                <li>💬 智能对话（支持 Claude/OpenAI/本地模式）</li>
+                                <li>📁 文件操作 - 搜索、读取、写入文件</li>
+                                <li>📦 Git 操作 - status/log/diff/branch</li>
+                                <li>🌐 HTTP 请求 - 测试 API 接口</li>
+                                <li>💻 系统信息 - 查看运行环境</li>
+                                <li>🧮 数学计算 - 输入"计算 1+2"</li>
+                                <li>🌤 天气查询 - 输入"北京天气"</li>
+                                <li>📋 待办管理 - 输入"添加待办:买东西"</li>
+                                <li>🧠 记忆功能 - 输入"记住我的生日是..."</li>
+                                <li>📊 数据分析 - 统计、平均值等</li>
+                            </ul>
+                            <p class="hint">提示：左侧工具面板可直接使用各种功能，支持文件系统操作！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 工具执行结果显示区 -->
+                <div class="tool-results" id="toolResults"></div>
+
+                <!-- 输入区域 -->
+                <div class="input-area">
+                    <div class="input-toolbar">
+                        <label class="toggle">
+                            <input type="checkbox" id="useTools" checked>
+                            <span>启用工具</span>
+                        </label>
+                        <span class="session-info" id="sessionInfo">会话: default</span>
+                    </div>
+                    <div class="input-box">
+                        <textarea
+                            id="userInput"
+                            placeholder="输入消息... (Shift+Enter 换行)"
+                            rows="1"
+                            onkeypress="handleKeyPress(event)"
+                            oninput="autoResize(this)"
+                        ></textarea>
+                        <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                            <span>发送</span>
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 工具使用弹窗 -->
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="toolModalTitle">使用工具</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </header>
+            <div class="modal-body" id="toolModalBody">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3>设置</h3>
+                <button class="close-btn" onclick="closeSettings()">×</button>
+            </header>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label>会话 ID</label>
+                    <input type="text" id="sessionId" value="default" onchange="changeSession()">
+                </div>
+                <div class="setting-item">
+                    <label>最大历史消息</label>
+                    <input type="number" id="maxHistory" value="20" min="5" max="50">
+                </div>
+                <div class="setting-item">
+                    <label>主题</label>
+                    <select id="theme" onchange="changeTheme()">
+                        <option value="dark">深色</option>
+                        <option value="light">浅色</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
